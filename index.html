@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Niloy Ghosh — Frontend Developer</title>
+<link rel="icon" type="image/png" href="image/Gemini_Generated_Image_cem86kcem86kcem8.png">
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;600;800&display=swap" rel="stylesheet">
+
+<style>
+  /* Variables & Global Resets */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #050508;
+    --bg-card: rgba(15, 15, 26, 0.6);
+    --neon: #00ffb4;
+    --neon-glow: rgba(0, 255, 180, 0.4);
+    --neon-dim: rgba(0, 255, 180, 0.08);
+    --text: #f0f0f5;
+    --text-muted: #9494b8;
+    --border: rgba(0, 255, 180, 0.15);
+    --mono: 'Space Mono', monospace;
+    --sans: 'Syne', sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* Animated Background Grid */
+  .grid-bg {
+    position: fixed;
+    inset: 0;
+    background-image: 
+      linear-gradient(var(--border) 1px, transparent 1px),
+      linear-gradient(90deg, var(--border) 1px, transparent 1px);
+    background-size: 50px 50px;
+    mask-image: radial-gradient(circle at var(--x, 50%) var(--y, 50%), black, transparent 80%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .container {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 0 2rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* Enhanced Navigation */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(5, 5, 8, 0.8);
+    backdrop-filter: blur(15px);
+    border-bottom: 1px solid var(--border);
+    padding: 1.2rem 0;
+  }
+
+  nav .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .nav-logo {
+    font-family: var(--mono);
+    font-weight: 700;
+    color: var(--neon);
+    text-decoration: none;
+    font-size: 1.1rem;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    text-decoration: none;
+    text-transform: uppercase;
+    letter-spacing: 0.1rem;
+    transition: 0.3s;
+  }
+
+  .nav-links a:hover { color: var(--neon); text-shadow: 0 0 8px var(--neon); }
+
+  /* Hero Section */
+  .hero {
+    padding: 10rem 0 6rem;
+    text-align: left;
+  }
+
+  .hero-tag {
+    font-family: var(--mono);
+    color: var(--neon);
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+    display: block;
+  }
+
+  .hero h1 {
+    font-size: clamp(3.5rem, 10vw, 6rem);
+    font-weight: 800;
+    line-height: 0.9;
+    margin-bottom: 2rem;
+  }
+
+  .hero h1 span { color: var(--neon); }
+
+  .hero-desc {
+    max-width: 600px;
+    font-size: 1.2rem;
+    color: var(--text-muted);
+    margin-bottom: 3rem;
+  }
+
+  /* Glass Cards */
+  .glass-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    backdrop-filter: blur(10px);
+    border-radius: 12px;
+    padding: 2rem;
+    transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  }
+
+  .glass-card:hover {
+    border-color: var(--neon);
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(0, 255, 180, 0.05);
+  }
+
+  /* Skills & Progress */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+    margin-top: 2rem;
+  }
+
+  .skill-item h4 { font-family: var(--mono); margin-bottom: 0.5rem; }
+
+  .progress-bar {
+    height: 6px;
+    background: rgba(255,255,255,0.05);
+    border-radius: 3px;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--neon), #00c8ff);
+    width: 0; /* Animated via JS */
+    transition: width 1.5s ease-in-out;
+  }
+
+  /* Education Timeline */
+  .edu-list { display: grid; gap: 1rem; }
+  .edu-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .edu-year { color: var(--neon); font-family: var(--mono); font-weight: bold; }
+
+  /* Section Styling */
+  section { padding: 8rem 0; border-top: 1px solid var(--border); }
+  .section-label { font-family: var(--mono); color: var(--neon); font-size: 0.7rem; letter-spacing: 0.3rem; text-transform: uppercase; }
+  .section-title { font-size: 2.5rem; margin-bottom: 3rem; }
+
+  /* Footer */
+  footer { padding: 4rem 0; text-align: center; border-top: 1px solid var(--border); }
+
+  /* Mobile Tweaks */
+  @media (max-width: 768px) {
+    .nav-links { display: none; }
+    .hero { padding: 6rem 0; }
+    .edu-item { flex-direction: column; align-items: flex-start; gap: 0.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="grid-bg" id="grid"></div>
+
+<nav>
+  <div class="container">
+    <a href="#" class="nav-logo">niloyghosh</a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<div class="container">
+  <section class="hero" style="border:none">
+    <span class="hero-tag"> System Ready</span>
+    <h1>Niloy<br><span>Ghosh.</span></h1>
+    <p class="hero-desc">BCA graduate from MAKAUT. I architect modern frontend interfaces with a focus on clean code and interactive design.</p>
+    <a href="#contact" style="display:inline-block; padding: 1rem 2rem; background: var(--neon); color: var(--bg); text-decoration: none; font-family: var(--mono); font-weight: 700; border-radius: 4px;">GET_IN_TOUCH</a>
+  </section>
+
+  <section id="about">
+    <span class="section-label">01. Identity</span>
+    <h2 class="section-title">Background</h2>
+    <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem;">
+      <div class="glass-card">
+        <h3>Education focus</h3>
+        <p style="color: var(--text-muted); margin-top: 1rem;">Fresh BCA graduate with a 7.71 CGPA. Specialized in computer fundamentals and building a robust foundation for scalable web apps.</p>
+      </div>
+      <div class="glass-card">
+        <h3>Core Strengths</h3>
+        <p style="color: var(--text-muted); margin-top: 1rem;">Strong English communication, attention to detail, and a commitment to rapid learning in high-pressure environments.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <span class="section-label">02. Toolkit</span>
+    <h2 class="section-title">Technical Stack</h2>
+    <div class="skills-grid">
+      <div class="skill-item">
+        <h4>HTML5 / CSS3</h4>
+        <div class="progress-bar"><div class="progress-fill" data-percent="80%"></div></div>
+      </div>
+      <div class="skill-item">
+        <h4>JavaScript</h4>
+        <div class="progress-bar"><div class="progress-fill" data-percent="55%"></div></div>
+      </div>
+      <div class="skill-item">
+        <h4>Excel / Data</h4>
+        <div class="progress-bar"><div class="progress-fill" data-percent="85%"></div></div>
+      </div>
+      <div class="skill-item">
+        <h4>React (Learning)</h4>
+        <div class="progress-bar"><div class="progress-fill" data-percent="30%"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="education">
+    <span class="section-label">03. Timeline</span>
+    <h2 class="section-title">Academic Journey</h2>
+    <div class="edu-list">
+      <div class="glass-card edu-item">
+        <div>
+          <h3>Bachelor of Computer Applications</h3>
+          <p style="color: var(--text-muted)">M.C.E.T — MAKAUT</p>
+        </div>
+        <div class="edu-year">2025 // 7.71 CGPA</div>
+      </div>
+      <div class="glass-card edu-item">
+        <div>
+          <h3>Higher Secondary (XII)</h3>
+          <p style="color: var(--text-muted)">M.C.V — WBCHSE</p>
+        </div>
+        <div class="edu-year">2021 // 77%</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <span class="section-label">04. Connection</span>
+    <h2 class="section-title">Start a Conversation</h2>
+    <div class="glass-card" style="text-align: center;">
+      <p style="margin-bottom: 2rem;">Open for frontend roles and remote collaborations.</p>
+      <div style="display: flex; justify-content: center; gap: 2rem; flex-wrap: wrap;">
+        <a href="mailto:iamniloyghosh@gmail.com" style="color: var(--neon); text-decoration: none; font-family: var(--mono);">iamniloyghosh@gmail.com</a>
+        <span style="color: var(--text-muted);">+91 6969696969</span>
+      </div>
+    </div>
+  </section>
+</div>
+
+<footer style="padding: 3rem 0; background: rgba(0,0,0,0.2); border-top: 1px solid var(--border);">
+  <div class="container">
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 2rem; margin-bottom: 2rem;">
+      <div>
+        <span style="font-family: var(--mono); color: var(--neon); font-size: 0.7rem; display: block; margin-bottom: 0.5rem;"> LOCATION</span>
+        <p style="font-size: 0.9rem; color: var(--text-muted);">Kolkata, West Bengal, India</p>
+      </div>
+      <div>
+        <span style="font-family: var(--mono); color: var(--neon); font-size: 0.7rem; display: block; margin-bottom: 0.5rem;"> AVAILABILITY</span>
+        <p style="font-size: 0.9rem; color: var(--text-muted);">Open for remote opportunities</p>
+      </div>
+      <div style="text-align: right;">
+        <span style="font-family: var(--mono); color: var(--neon); font-size: 0.7rem; display: block; margin-bottom: 0.5rem;"> VERSION</span>
+        <p style="font-family: var(--mono); font-size: 0.9rem; color: var(--text-muted);">v2.0.26</p>
+      </div>
+    </div>
+    
+    <div style="text-align: center; border-top: 1px solid rgba(255,255,255,0.05); padding-top: 2rem;">
+      <p style="font-family: var(--mono); color: var(--text-dim); font-size: 0.75rem; letter-spacing: 1px;">
+        BUILT WITH <span style="color: #ff4d4d;">&hearts;</span> AND CODE BY NILOY GHOSH
+      </p>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Mouse-tracking Background Grid Effect
+  const grid = document.getElementById('grid');
+  document.addEventListener('mousemove', (e) => {
+    const x = (e.clientX / window.innerWidth) * 100;
+    const y = (e.clientY / window.innerHeight) * 100;
+    grid.style.setProperty('--x', `${x}%`);
+    grid.style.setProperty('--y', `${y}%`);
+  });
+
+  // Intersection Observer for Skill Bar Animation
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const fill = entry.target.querySelector('.progress-fill');
+        if (fill) fill.style.width = fill.getAttribute('data-percent');
+      }
+    });
+  }, { threshold: 0.5 });
+
+  document.querySelectorAll('.skill-item').forEach(item => observer.observe(item));
+</script>
+
+</body>
+</html>
